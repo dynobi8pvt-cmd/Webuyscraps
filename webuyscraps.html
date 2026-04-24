@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeBuyScraps – Chennai's #1 Scrap Buyers</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF6B00;
+    --yellow: #FFD600;
+    --dark: #111108;
+    --dark2: #1A1A10;
+    --steel: #2A2A1E;
+    --rust: #C84B00;
+    --offwhite: #F5F0E8;
+    --muted: #888870;
+    --green: #4CAF50;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--offwhite);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(17,17,8,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,107,0,0.2);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--orange);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--yellow); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--offwhite);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--orange); }
+
+  .nav-cta {
+    background: var(--orange);
+    color: var(--dark) !important;
+    padding: 8px 20px;
+    font-weight: 700 !important;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 22vw, 320px);
+    color: rgba(255,107,0,0.05);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -8px;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 40px; height: 2px;
+    background: var(--orange);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 12vw, 160px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--offwhite);
+    margin-bottom: 32px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--orange);
+    -webkit-text-stroke: 2px var(--orange);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: var(--dark);
+    padding: 16px 40px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .btn-primary:hover {
+    background: var(--yellow);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--offwhite);
+    padding: 16px 40px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--orange);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    animation: ticker 28s linear infinite;
+  }
+
+  .ticker-inner span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: var(--dark);
+    padding: 0 32px;
+  }
+
+  .ticker-inner span::after {
+    content: '✦';
+    margin-left: 32px;
+    color: var(--rust);
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── STATS ── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(255,107,0,0.15);
+    border-bottom: 1px solid rgba(255,107,0,0.15);
+  }
+
+  .stat {
+    padding: 48px 32px;
+    border-right: 1px solid rgba(255,107,0,0.15);
+    text-align: center;
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    text-align: center;
+    padding: 80px 48px 48px;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .section-tag::before, .section-tag::after {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--orange);
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 7vw, 80px);
+    letter-spacing: 2px;
+    color: var(--offwhite);
+    line-height: 1;
+  }
+
+  h2 span { color: var(--orange); }
+
+  /* ── CATEGORIES GRID ── */
+  #categories {
+    padding: 0 48px 80px;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .cat-card {
+    background: var(--dark2);
+    padding: 36px 32px;
+    border: 1px solid rgba(255,107,0,0.08);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: var(--orange);
+    transition: width 0.4s ease;
+  }
+
+  .cat-card:hover::before { width: 100%; }
+
+  .cat-card:hover {
+    background: var(--steel);
+    transform: translateY(-4px);
+  }
+
+  .cat-icon {
+    font-size: 2.8rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .cat-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--offwhite);
+    margin-bottom: 8px;
+  }
+
+  .cat-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .cat-badge {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--orange);
+    color: var(--dark);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 8px;
+    text-transform: uppercase;
+  }
+
+  /* ── ITEMS LIST ── */
+  .items-section {
+    padding: 0 48px 80px;
+  }
+
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .item-pill {
+    background: var(--steel);
+    border: 1px solid rgba(255,107,0,0.12);
+    padding: 14px 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--offwhite);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.25s;
+  }
+
+  .item-pill::before {
+    content: '→';
+    color: var(--orange);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .item-pill:hover {
+    border-color: var(--orange);
+    background: rgba(255,107,0,0.1);
+    color: var(--orange);
+    transform: translateX(4px);
+  }
+
+  /* ── HOW IT WORKS ── */
+  #how {
+    padding: 0 48px 80px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    position: relative;
+  }
+
+  .step {
+    background: var(--dark2);
+    padding: 48px 32px;
+    border: 1px solid rgba(255,107,0,0.08);
+    position: relative;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .step:hover { background: var(--steel); }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(255,107,0,0.1);
+    line-height: 1;
+    position: absolute;
+    top: 12px; right: 16px;
+  }
+
+  .step-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--orange);
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── WHY US ── */
+  #why {
+    padding: 0 48px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .why-text h2 { text-align: left; margin-bottom: 24px; }
+
+  .why-text p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 32px;
+    font-size: 0.95rem;
+  }
+
+  .why-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .why-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    font-size: 0.9rem;
+    color: var(--offwhite);
+    line-height: 1.6;
+  }
+
+  .why-list li::before {
+    content: '✦';
+    color: var(--orange);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .why-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .why-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,107,0,0.12);
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .why-card:first-child {
+    grid-column: 1 / -1;
+    background: rgba(255,107,0,0.08);
+    border-color: var(--orange);
+  }
+
+  .why-card:hover { border-color: var(--orange); }
+
+  .why-card-icon { font-size: 2.2rem; margin-bottom: 12px; }
+
+  .why-card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--offwhite);
+    margin-bottom: 8px;
+  }
+
+  .why-card-text {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 80px 48px;
+    background: var(--dark2);
+    border-top: 1px solid rgba(255,107,0,0.15);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .contact-info h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    color: var(--offwhite);
+    margin-bottom: 32px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255,107,0,0.1);
+  }
+
+  .contact-item:last-child { border-bottom: none; }
+
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: rgba(255,107,0,0.12);
+    border: 1px solid rgba(255,107,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+
+  .contact-value {
+    font-size: 0.95rem;
+    color: var(--offwhite);
+    line-height: 1.6;
+  }
+
+  .contact-value a {
+    color: var(--offwhite);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-value a:hover { color: var(--orange); }
+
+  /* ── CONTACT FORM ── */
+  .contact-form {
+    background: var(--dark);
+    border: 1px solid rgba(255,107,0,0.15);
+    padding: 40px;
+  }
+
+  .contact-form h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    color: var(--offwhite);
+    margin-bottom: 28px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--steel);
+    border: 1px solid rgba(255,107,0,0.12);
+    color: var(--offwhite);
+    padding: 14px 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--orange);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-group select option { background: var(--dark2); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--orange);
+    color: var(--dark);
+    border: none;
+    padding: 18px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 8px;
+  }
+
+  .submit-btn:hover {
+    background: var(--yellow);
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,107,0,0.1);
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: var(--orange);
+  }
+
+  .footer-logo span { color: var(--yellow); }
+
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--orange); }
+
+  /* ── HAMBURGER MOBILE ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: var(--offwhite);
+    transition: all 0.3s;
+  }
+
+  /* ── SEARCH BAR ── */
+  .search-wrap {
+    max-width: 600px;
+    margin: 0 auto 64px;
+    padding: 0 48px;
+  }
+
+  .search-box {
+    display: flex;
+    border: 1px solid rgba(255,107,0,0.3);
+    overflow: hidden;
+  }
+
+  .search-box input {
+    flex: 1;
+    background: var(--dark2);
+    border: none;
+    padding: 16px 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    color: var(--offwhite);
+    outline: none;
+  }
+
+  .search-box input::placeholder { color: var(--muted); }
+
+  .search-btn {
+    background: var(--orange);
+    border: none;
+    padding: 16px 28px;
+    color: var(--dark);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .search-btn:hover { background: var(--yellow); }
+
+  #search-results {
+    margin-top: 16px;
+    display: none;
+  }
+
+  .result-item {
+    background: var(--dark2);
+    border: 1px solid rgba(255,107,0,0.15);
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    color: var(--offwhite);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .result-item::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  /* ── NOTIFICATION ── */
+  .toast {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    background: var(--orange);
+    color: var(--dark);
+    padding: 16px 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    z-index: 9999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s;
+    max-width: 300px;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    #hero { padding: 100px 24px 60px; }
+    h1 { font-size: 56px; }
+
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-right: 1px solid rgba(255,107,0,0.15); }
+    .stat:nth-child(2n) { border-right: none; }
+    .stat:nth-child(n+3) { border-top: 1px solid rgba(255,107,0,0.15); }
+
+    #categories { padding: 0 24px 60px; }
+    .items-section { padding: 0 24px 60px; }
+
+    .steps { grid-template-columns: 1fr 1fr; }
+    #how { padding: 0 24px 60px; }
+
+    #why { grid-template-columns: 1fr; padding: 0 24px 60px; gap: 40px; }
+
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    #contact { padding: 60px 24px; }
+
+    .form-row { grid-template-columns: 1fr; }
+
+    footer { flex-direction: column; gap: 20px; text-align: center; padding: 32px 24px; }
+
+    .search-wrap { padding: 0 24px; }
+    .section-header { padding: 60px 24px 40px; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate {
+    opacity: 0;
+    animation: fadeInUp 0.7s forwards;
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+
+  /* Scroll animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── FLOATING CTA ── */
+  .float-cta {
+    position: fixed;
+    bottom: 32px; left: 32px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .float-btn {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  .float-btn:hover { transform: scale(1.1); }
+
+  .float-call { background: var(--green); }
+  .float-mail { background: var(--orange); }
+
+  @media (max-width: 768px) {
+    .float-cta { bottom: 20px; left: 16px; }
+    .toast { bottom: 16px; right: 16px; left: 16px; max-width: unset; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">WeBuy<span>Scraps</span></a>
+  <ul class="nav-links">
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#items">All Items</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">SCRAP</div>
+  <div class="hero-tag animate delay-1">Chennai ECR • Neelangarai</div>
+  <h1 class="animate delay-2">WE BUY<br><em>ALL SCRAPS</em></h1>
+  <p class="hero-sub animate delay-3">
+    Chennai's most trusted scrap buying shop. We buy electronics, metals, furniture, electrical items, computers & more — at the best prices, right from your doorstep.
+  </p>
+  <div class="hero-btns animate delay-4">
+    <a href="#contact" class="btn-primary">Sell Your Scrap Today</a>
+    <a href="#categories" class="btn-outline">Browse Categories</a>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <span>Electrical Panels</span>
+    <span>Copper & Brass</span>
+    <span>All Motors</span>
+    <span>Computers & Laptops</span>
+    <span>AC Units</span>
+    <span>Cables & Wires</span>
+    <span>Furniture</span>
+    <span>Aluminum</span>
+    <span>EPABX Systems</span>
+    <span>Electronic Items</span>
+    <span>Machine Parts</span>
+    <span>Electrical Fittings</span>
+    <!-- duplicate for seamless loop -->
+    <span>Electrical Panels</span>
+    <span>Copper & Brass</span>
+    <span>All Motors</span>
+    <span>Computers & Laptops</span>
+    <span>AC Units</span>
+    <span>Cables & Wires</span>
+    <span>Furniture</span>
+    <span>Aluminum</span>
+    <span>EPABX Systems</span>
+    <span>Electronic Items</span>
+    <span>Machine Parts</span>
+    <span>Electrical Fittings</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar reveal">
+  <div class="stat">
+    <div class="stat-num" data-target="15">0</div>
+    <div class="stat-label">Years in Business</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" data-target="50">0</div>
+    <div class="stat-label">+ Item Categories</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" data-target="5000">0</div>
+    <div class="stat-label">+ Happy Customers</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" data-target="100">0</div>
+    <div class="stat-label">% Best Price Guarantee</div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="section-header reveal">
+  <div class="section-tag">Quick Search</div>
+  <h2>Find What We <span>Buy</span></h2>
+</div>
+<div class="search-wrap reveal">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search: copper, motor, AC, computer..." oninput="searchItems()">
+    <button class="search-btn" onclick="searchItems()">🔍</button>
+  </div>
+  <div id="search-results"></div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="section-header reveal">
+  <div class="section-tag">What We Buy</div>
+  <h2>Browse <span>Categories</span></h2>
+</div>
+<section id="categories">
+  <div class="cat-grid">
+    <div class="cat-card reveal">
+      <span class="cat-icon">⚡</span>
+      <div class="cat-name">Electrical & Panels</div>
+      <div class="cat-desc">Electrical panel boards, MCBs, switches, light fittings, all electrical components</div>
+      <div class="cat-badge">Top Buy</div>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-icon">💻</span>
+      <div class="cat-name">Computers & IT</div>
+      <div class="cat-desc">Desktops, monitors, CPUs, motherboards, RAM, display cards, keyboards, printers</div>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-icon">📱</span>
+      <div class="cat-name">Electronics & Mobiles</div>
+      <div class="cat-desc">Mobile phones, telephones, display units, EPABX systems, all electronic items</div>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-icon">🔧</span>
+      <div class="cat-name">Metals & Materials</div>
+      <div class="cat-desc">Copper, brass, iron, aluminum, chip board — all types of scrap metals</div>
+      <div class="cat-badge">Best Rates</div>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-icon">❄️</span>
+      <div class="cat-name">AC & Cooling</div>
+      <div class="cat-desc">Air conditioning units, old air conditioners, cooling towers — all brands</div>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-icon">⚙️</span>
+      <div class="cat-name">Motors & Machinery</div>
+      <div class="cat-desc">All types of motors, machine parts, industrial equipment & components</div>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-icon">🛋️</span>
+      <div class="cat-name">Furniture & Fittings</div>
+      <div class="cat-desc">Sofa sets, dining tables, beds, chairs, tables, TV showcases, divan</div>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-icon">🏗️</span>
+      <div class="cat-name">Partitions & Interiors</div>
+      <div class="cat-desc">Aluminum partitions, wooden partitions, glass, false ceiling, interior materials</div>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-icon">🔌</span>
+      <div class="cat-name">Cables & Wires</div>
+      <div class="cat-desc">All types of electrical cables, wires, networking cables and related materials</div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL ITEMS -->
+<div class="section-header reveal" id="items">
+  <div class="section-tag">Complete List</div>
+  <h2>Every Item We <span>Accept</span></h2>
+</div>
+<section class="items-section">
+  <div class="items-grid" id="allItemsGrid">
+    <!-- Electrical -->
+    <div class="item-pill">Electrical Panel Boards</div>
+    <div class="item-pill">MCBs</div>
+    <div class="item-pill">Switches</div>
+    <div class="item-pill">Cables</div>
+    <div class="item-pill">Wires</div>
+    <div class="item-pill">Electrical Light Fittings</div>
+    <!-- Electronics -->
+    <div class="item-pill">Electronic Items</div>
+    <div class="item-pill">Display Units</div>
+    <div class="item-pill">Printers</div>
+    <div class="item-pill">EPABX Systems</div>
+    <div class="item-pill">Mobiles</div>
+    <div class="item-pill">Telephones</div>
+    <!-- Computers -->
+    <div class="item-pill">Computers</div>
+    <div class="item-pill">Monitors</div>
+    <div class="item-pill">CPU</div>
+    <div class="item-pill">Motherboards</div>
+    <div class="item-pill">RAM</div>
+    <div class="item-pill">Display Cards</div>
+    <div class="item-pill">Keyboards</div>
+    <div class="item-pill">Chip Boards</div>
+    <!-- Metals -->
+    <div class="item-pill">Copper</div>
+    <div class="item-pill">Brass</div>
+    <div class="item-pill">Iron</div>
+    <div class="item-pill">Aluminum</div>
+    <!-- Cooling -->
+    <div class="item-pill">AC Units</div>
+    <div class="item-pill">Old Air Conditioners</div>
+    <div class="item-pill">Cooling Towers</div>
+    <!-- Motors -->
+    <div class="item-pill">All Types of Motors</div>
+    <div class="item-pill">Machine Parts</div>
+    <!-- Furniture -->
+    <div class="item-pill">Sofa Set</div>
+    <div class="item-pill">Dining Tables</div>
+    <div class="item-pill">Beds</div>
+    <div class="item-pill">Chairs</div>
+    <div class="item-pill">Tables</div>
+    <div class="item-pill">TV Showcases</div>
+    <div class="item-pill">Divan</div>
+    <!-- Partitions -->
+    <div class="item-pill">Aluminum Partitions</div>
+    <div class="item-pill">Wooden Partitions</div>
+    <div class="item-pill">Glass</div>
+    <div class="item-pill">False Ceiling</div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<div class="section-header reveal" id="how">
+  <div class="section-tag">Simple Process</div>
+  <h2>How It <span>Works</span></h2>
+</div>
+<section>
+  <div class="steps" style="padding: 0 48px; margin-bottom: 80px;">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">📞</div>
+      <div class="step-title">Contact Us</div>
+      <div class="step-desc">Call or WhatsApp us with details of the scrap items you want to sell.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-icon">🔍</div>
+      <div class="step-title">We Inspect</div>
+      <div class="step-desc">Our expert team visits your location and assesses the scrap items.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-icon">💰</div>
+      <div class="step-title">Best Price</div>
+      <div class="step-desc">We quote you the best market price for all your scrap items, no hidden fees.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <div class="step-icon">🚚</div>
+      <div class="step-title">Instant Payment</div>
+      <div class="step-desc">We collect the items and pay you immediately — cash or online transfer.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="reveal" style="padding: 0 48px 80px;">
+  <div class="why-text">
+    <div class="section-tag" style="justify-content:flex-start">Why Choose Us</div>
+    <h2>Chennai's Most <span>Trusted</span> Scrap Buyers</h2>
+    <p>Based in ECR Neelangarai, we've been serving Chennai's residents and businesses for years — offering transparent pricing, professional service, and instant payments for all kinds of scrap.</p>
+    <ul class="why-list">
+      <li>Best market rates guaranteed for all scrap categories</li>
+      <li>Free doorstep pickup across Chennai and ECR belt</li>
+      <li>Instant cash or online payment — no delays</li>
+      <li>We handle all quantities, from a single item to entire office clearances</li>
+      <li>Eco-friendly, responsible scrap disposal & recycling</li>
+      <li>Transparent weighing and fair assessment process</li>
+    </ul>
+  </div>
+  <div class="why-visual">
+    <div class="why-card">
+      <div class="why-card-icon">🏆</div>
+      <div class="why-card-title">Best Price Promise</div>
+      <div class="why-card-text">We match or beat any competitor quote in Chennai</div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">⚡</div>
+      <div class="why-card-title">Same Day Service</div>
+      <div class="why-card-text">Quick pickup and instant payment</div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🤝</div>
+      <div class="why-card-title">Trusted by 5000+</div>
+      <div class="why-card-text">Happy customers across Chennai</div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">📍</div>
+      <div class="why-card-title">ECR Neelangarai</div>
+      <div class="why-card-text">Conveniently located, serving all of Chennai</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Get In Touch</h3>
+
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Call / WhatsApp</div>
+          <div class="contact-value">
+            <a href="tel:+916382174401">+91 63821 74401</a><br>
+            <a href="tel:+916381372810">+91 63813 72810</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email Us</div>
+          <div class="contact-value">
+            <a href="mailto:bashaa79@gmail.com">bashaa79@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">
+            Neelangarai, ECR<br>Chennai, Tamil Nadu
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Working Hours</div>
+          <div class="contact-value">
+            Mon – Sat: 9:00 AM – 7:00 PM<br>
+            Sunday: 10:00 AM – 4:00 PM
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:12px; margin-top: 8px;">
+        <a href="tel:+916382174401" class="btn-primary" style="text-decoration:none; font-size:0.75rem; padding:14px 28px;">📞 Call Now</a>
+        <a href="mailto:bashaa79@gmail.com" class="btn-outline" style="text-decoration:none; font-size:0.75rem; padding:14px 28px;">✉️ Email Us</a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>Send Us a Message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="fname" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="fphone" placeholder="+91 00000 00000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Category of Scrap</label>
+        <select id="fcategory">
+          <option value="">Select a category...</option>
+          <option>Electrical Panels & Boards</option>
+          <option>Computers & IT Equipment</option>
+          <option>Electronics & Mobiles</option>
+          <option>Copper / Brass / Iron / Aluminum</option>
+          <option>AC Units & Cooling Towers</option>
+          <option>Motors & Machine Parts</option>
+          <option>Furniture & Fittings</option>
+          <option>Cables & Wires</option>
+          <option>Partitions & Interiors</option>
+          <option>Mixed / Multiple Categories</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message / Item Details</label>
+        <textarea id="fmessage" placeholder="Describe your scrap items, quantity, location..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitForm()">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">WeBuy<span>Scraps</span></div>
+  <div class="footer-copy">© 2025 WeBuyScraps, Chennai ECR Neelangarai. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#categories">Categories</a>
+    <a href="#how">Process</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-cta">
+  <a href="tel:+916382174401" class="float-btn float-call" title="Call Us">📞</a>
+  <a href="mailto:bashaa79@gmail.com" class="float-btn float-mail" title="Email Us">✉️</a>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── MOBILE MENU ──
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '72px';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = '#111108';
+    links.style.padding = '24px';
+    links.style.gap = '20px';
+    links.style.borderBottom = '1px solid rgba(255,107,0,0.2)';
+    links.style.zIndex = '99';
+  }
+
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Count up stats
+        if (entry.target.classList.contains('stats-bar')) countUp();
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // ── COUNT UP ──
+  let counted = false;
+  function countUp() {
+    if (counted) return;
+    counted = true;
+    document.querySelectorAll('.stat-num').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const interval = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current.toLocaleString();
+        if (current >= target) {
+          el.textContent = target.toLocaleString() + (target === 100 ? '%' : '+');
+          clearInterval(interval);
+        }
+      }, 25);
+    });
+  }
+
+  // ── SEARCH ──
+  const allItems = [
+    "Electrical Panel Boards","MCBs","Switches","Cables","Wires","Electrical Light Fittings",
+    "Electronic Items","Display Units","Printers","EPABX Systems","Mobiles","Telephones",
+    "Computers","Monitors","CPU","Motherboards","RAM","Display Cards","Keyboards","Chip Boards",
+    "Copper","Brass","Iron","Aluminum","AC Units","Old Air Conditioners","Cooling Towers",
+    "All Types of Motors","Machine Parts","Sofa Set","Dining Tables","Beds","Chairs","Tables",
+    "TV Showcases","Divan","Aluminum Partitions","Wooden Partitions","Glass","False Ceiling"
+  ];
+
+  function searchItems() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    const res = document.getElementById('search-results');
+    if (!q) { res.style.display = 'none'; return; }
+    const matches = allItems.filter(i => i.toLowerCase().includes(q));
+    if (matches.length === 0) {
+      res.innerHTML = '<div class="result-item" style="color:var(--muted)">No exact match — call us, we may still buy it!</div>';
+    } else {
+      res.innerHTML = matches.map(m => `<div class="result-item">✅ We buy: <strong>${m}</strong></div>`).join('');
+    }
+    res.style.display = 'block';
+  }
+
+  // ── FORM SUBMIT ──
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    if (!name || !phone) {
+      showToast('Please enter your name and phone number.');
+      return;
+    }
+    showToast('✅ Thanks, ' + name + '! We\'ll call you shortly.');
+    ['fname','fphone','fcategory','fmessage'].forEach(id => document.getElementById(id).value = '');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  // ── SEARCH INPUT ENTER ──
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') searchItems();
+  });
+</script>
+</body>
+</html>
